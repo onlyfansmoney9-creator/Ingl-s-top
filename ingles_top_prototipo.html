@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111a32">
+<title>INGLÉS TOP — Aprende inglés</title>
+<style>
+:root{--navy:#111a32;--blue:#536dfe;--cyan:#20c6c8;--ink:#17213a;--muted:#71809c;--bg:#f4f6fc;--white:#fff;--green:#17a875}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:22px 20px 28px;border-radius:0 0 28px 28px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:1.5px;font-size:21px}.pill{background:#253456;padding:8px 12px;border-radius:30px;font-size:12px}
+h1{font-size:28px;line-height:1.12;margin:28px 0 8px}header p{color:#c5d0e6;margin:0;font-size:14px}
+main{max-width:700px;margin:auto;padding:18px 16px 100px}.progresscard,.card{background:white;border-radius:20px;padding:17px;margin-bottom:14px;box-shadow:0 5px 22px #1b2c5010}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted);font-size:13px}.bar{height:9px;background:#e9edf7;border-radius:20px;overflow:hidden;margin-top:10px}.fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0%;transition:.3s}
+h2{font-size:19px;margin:6px 0 14px}.section{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:1px;margin:22px 4px 10px}
+.lesson{border:1px solid #e8ecf5;border-radius:15px;padding:14px;margin:9px 0;display:flex;align-items:center;gap:12px;cursor:pointer;background:white}
+.num{width:42px;height:42px;border-radius:13px;background:#edf0ff;color:var(--blue);display:grid;place-items:center;font-weight:900}.lesson strong{display:block}.lesson small{color:var(--muted)}
+button{border:0;border-radius:14px;padding:13px 16px;background:var(--blue);color:white;font-weight:800;font-size:14px;cursor:pointer}.secondary{background:#edf0ff;color:var(--blue)}.full{width:100%;margin-top:10px}
+#lessonView{display:none}.word{font-size:30px;font-weight:900;margin:12px 0 4px}.translation{font-size:17px;color:var(--muted)}.pron{background:#f2f5ff;border-radius:13px;padding:12px;margin:14px 0;font-size:14px}
+.options{display:grid;gap:9px;margin:15px 0}.option{background:#f5f7fc;color:var(--ink);border:1px solid #e4e9f3;text-align:left}.option.correct{background:#e6f8f1;border-color:#17a875;color:#08764f}.option.wrong{background:#fff0f0;border-color:#df6666;color:#a12c2c}
+.feedback{font-weight:700;min-height:22px;margin:8px 0}.nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid #e9edf5;display:flex;justify-content:center;gap:42px;padding:12px 10px calc(12px + env(safe-area-inset-bottom));font-size:12px;color:var(--muted)}.nav span{cursor:pointer;text-align:center}.nav b{display:block;font-size:18px;color:var(--blue);margin-bottom:3px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">✦ INGLÉS TOP</div><div class="pill">⭐ <span id="points">0</span> puntos</div></div><h1>Tu inglés empieza aquí.</h1><p>Aprende paso a paso. Escucha, practica y habla con confianza.</p></header>
+<main>
+<section id="home">
+<div class="progresscard"><div class="row"><strong>Tu progreso</strong><span class="muted" id="progressText">0% completado</span></div><div class="bar"><div class="fill" id="progressFill"></div></div><p class="muted" style="margin-bottom:0">Completa lecciones para avanzar.</p></div>
+<div class="section">TU RUTA DE APRENDIZAJE</div>
+<div class="card"><h2>🌱 Nivel 1 · Principiante</h2><p class="muted">Empieza con palabras y frases que usarás todos los días.</p>
+<div class="lesson" onclick="startLesson(0)"><div class="num">01</div><div><strong>Saludos básicos</strong><small>Hello, goodbye, good morning</small></div><div style="margin-left:auto">›</div></div>
+<div class="lesson" onclick="startLesson(1)"><div class="num">02</div><div><strong>Conociendo personas</strong><small>My name is… / Nice to meet you</small></div><div style="margin-left:auto">›</div></div>
+<div class="lesson" onclick="startLesson(2)"><div class="num">03</div><div><strong>¿Cómo estás?</strong><small>How are you? / I'm fine</small></div><div style="margin-left:auto">›</div></div>
+</div>
+<div class="card"><h2>🎯 Consejo del día</h2><p>Practica 10 minutos diarios. Di cada frase en voz alta y repítela tres veces.</p></div>
+</section>
+<section id="lessonView" class="card">
+<div class="row"><button class="secondary" onclick="goHome()">← Volver</button><span class="muted" id="stepCount"></span></div>
+<div class="section" id="lessonTitle">LECCIÓN</div><div class="word" id="english"></div><div class="translation" id="spanish"></div>
+<div class="pron"><strong>🗣 Cómo suena:</strong> <span id="pronunciation"></span><button class="secondary" style="float:right;padding:7px 10px" onclick="speak()">▶ Escuchar</button></div>
+<p class="muted" id="explain"></p>
+<div class="section">COMPRUEBA LO QUE APRENDISTE</div><strong id="question"></strong><div class="options" id="options"></div><div class="feedback" id="feedback"></div>
+<button class="full hide" id="next" onclick="nextStep()">Continuar →</button>
+</section>
+</main>
+<div class="nav"><span onclick="goHome()"><b>⌂</b>Inicio</span><span onclick="goHome()"><b>▤</b>Lecciones</span><span onclick="alert('¡Sigue practicando para ganar más puntos!')"><b>★</b>Progreso</span></div>
+<script>
+const lessons=[
+{title:"LECCIÓN 1 · SALUDOS BÁSICOS",items:[
+{en:"Hello",es:"Hola",pr:"Jelóu",ex:"Se usa para saludar a alguien.",q:"¿Qué significa “Hello”?",opts:["Adiós","Hola","Gracias"],a:1},
+{en:"Good morning",es:"Buenos días",pr:"Gud mórnin",ex:"Es un saludo que se usa por la mañana.",q:"¿Cómo dices “Buenos días”?",opts:["Good night","Good morning","Goodbye"],a:1},
+{en:"Goodbye",es:"Adiós",pr:"Gudbái",ex:"Se usa cuando te despides.",q:"¿Qué significa “Goodbye”?",opts:["Por favor","Hola","Adiós"],a:2}]},
+{title:"LECCIÓN 2 · CONOCIENDO PERSONAS",items:[
+{en:"My name is…",es:"Mi nombre es…",pr:"Mai néim is",ex:"Úsalo para decir tu nombre.",q:"¿Cómo dices “Mi nombre es Ana”?",opts:["My name is Ana","Your name Ana","I name Ana"],a:0},
+{en:"Nice to meet you",es:"Mucho gusto",pr:"Náis tu mít iu",ex:"Una frase amable al conocer a alguien.",q:"¿Qué significa “Nice to meet you”?",opts:["Hasta mañana","Mucho gusto","¿Cómo estás?"],a:1},
+{en:"Where are you from?",es:"¿De dónde eres?",pr:"Wér ar iu from",ex:"Pregunta para conocer el país o ciudad de alguien.",q:"¿Cómo preguntas “¿De dónde eres?”",opts:["Where are you from?","How old are you?","What is this?"],a:0}]},
+{title:"LECCIÓN 3 · ¿CÓMO ESTÁS?",items:[
+{en:"How are you?",es:"¿Cómo estás?",pr:"Jáu ar iu",ex:"Una pregunta común para iniciar una conversación.",q:"¿Qué significa “How are you?”",opts:["¿Quién eres?","¿Cómo estás?","¿Dónde vives?"],a:1},
+{en:"I'm fine, thank you",es:"Estoy bien, gracias",pr:"Aim fáin, zank iu",ex:"Una respuesta educada cuando alguien pregunta cómo estás.",q:"¿Cómo dices “Estoy bien, gracias”?",opts:["I'm fine, thank you","I am from here","See you later"],a:0},
+{en:"And you?",es:"¿Y tú?",pr:"And iu",ex:"Se usa para devolver la pregunta.",q:"¿Qué significa “And you?”",opts:["¿Y tú?","¿Por qué?","¿Cuándo?"],a:0}]}
+];
+let lesson=0,step=0,answered=false,points=Number(localStorage.getItem("it_points")||0),done=JSON.parse(localStorage.getItem("it_done")||"[]");
+function update(){document.getElementById("points").textContent=points;let pct=Math.round(done.length/9*100);document.getElementById("progressText").textContent=pct+"% completado";document.getElementById("progressFill").style.width=pct+"%"}
+function startLesson(i){lesson=i;step=0;document.getElementById("home").classList.add("hide");document.getElementById("lessonView").style.display="block";render()}
+function render(){answered=false;let x=lessons[lesson].items[step];document.getElementById("lessonTitle").textContent=lessons[lesson].title;document.getElementById("stepCount").textContent=(step+1)+"/3";document.getElementById("english").textContent=x.en;document.getElementById("spanish").textContent=x.es;document.getElementById("pronunciation").textContent=x.pr;document.getElementById("explain").textContent=x.ex;document.getElementById("question").textContent=x.q;document.getElementById("feedback").textContent="";document.getElementById("next").classList.add("hide");let o=document.getElementById("options");o.innerHTML="";x.opts.forEach((v,i)=>{let b=document.createElement("button");b.className="option";b.textContent=v;b.onclick=()=>answer(i,b);o.appendChild(b)})}
+function answer(i,b){if(answered)return;answered=true;let x=lessons[lesson].items[step];let buttons=[...document.querySelectorAll(".option")];buttons[x.a].classList.add("correct");if(i===x.a){document.getElementById("feedback").textContent="¡Correcto! +10 puntos 🎉";if(!done.includes(lesson*3+step)){points+=10;done.push(lesson*3+step);localStorage.setItem("it_points",points);localStorage.setItem("it_done",JSON.stringify(done))}}else{b.classList.add("wrong");document.getElementById("feedback").textContent="Casi. La respuesta correcta está marcada en verde."}document.getElementById("next").textContent=step===2?"Terminar lección":"Continuar →";document.getElementById("next").classList.remove("hide");update()}
+function nextStep(){if(step<2){step++;render()}else{goHome();alert("¡Lección terminada! Sigue con la siguiente para avanzar.")}}
+function speak(){let x=lessons[lesson].items[step];if(!("speechSynthesis"in window)){alert("Tu navegador no tiene audio de voz disponible.");return}let u=new SpeechSynthesisUtterance(x.en);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}
+function goHome(){document.getElementById("lessonView").style.display="none";document.getElementById("home").classList.remove("hide");update()}
+update();
+</script>
+</body></html>
